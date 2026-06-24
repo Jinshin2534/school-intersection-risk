@@ -12,6 +12,16 @@
 .venv/bin/python tests/test_geometry.py       # 幾何コアの単体テスト
 ```
 
+## マップアプリ
+
+```bash
+npm install
+npm run dev
+```
+
+ブラウザで `http://127.0.0.1:5173/` を開くと、`outputs_oin/risk_ranking.csv` を読み込んだ地図アプリを表示できる。
+左側でリスク帯・検索・ランキング選択、右側で Leaflet 地図と選択交差点の詳細を確認できる。
+
 **対象エリアの変更**＝`config.yaml` の `area.lat/lon` と `dist`（対象校中心からの評価半径[m]）を書き換えるだけ。
 `school_dist` はこの `area.lat/lon` を対象校中心として計算するため、周辺の別学校ではなく指定した学校への近接性を見られる。
 重み・閾値・視距(d1/d2)もすべて `config.yaml` に外出ししてあり、コードを触らず感度分析できる。
@@ -50,7 +60,7 @@ run.py → risk_model/pipeline.py
 - type: 次数・T/Y/十字/斜め十字/多枝の分類
 - angle: 最小脚角・**交差角の直交ズレ(cross_dev)**（正常なT字/十字で≈0）
 - visibility: **視距三角形の遮蔽率（脚別→最悪脚）**・角の建物セットバック・沿道建蔽率（塀/植栽も障害物に算入）
-- conflict: 近傍横断歩道数・最寄り学校距離・交錯点数・自転車混在
+- conflict: 近傍横断歩道数・対象校距離・交錯点数・自転車混在
 - approach: 視距が最も悪い進入方向を worst_approach として出力
 
 ## 検証で見つけて直したバグ（記録）
