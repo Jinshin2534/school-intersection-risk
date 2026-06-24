@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Local OSM/network cache
+cache/
+
+# Historical/generated trial outputs not part of the Oin deliverable
+outputs/

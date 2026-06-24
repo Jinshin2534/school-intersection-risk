@@ -1,0 +1,80 @@
+# 見通しベース交差点リスクスコア 設定
+# 重み・閾値・対象エリアはここだけ触れば調整できる（コード非依存）。
+
+# 対象エリア（学校付近）: 緯度経度中心 + 半径[m]。
+area:
+  name: "桜蔭中学校・高等学校(文京区本郷)"
+  lat: 35.70357
+  lon: 139.75665
+dist: 600            # 対象校中心からの評価半径[m]（道路取得は周辺bbox、出力はこの半径内に絞る）
+consolidate_tol: 12  # 交差点ノード統合の許容距離[m]
+
+# 視距三角形のパラメータ
+sight:
+  d1: 35             # 進入脚方向の視距[m]（住宅街30km/h想定の停止視距オーダー）
+  d2: 35             # 交差脚方向の視距[m]
+  bearing_sample: 15 # 脚方位を測る際のノードからのサンプル距離[m]
+
+radii:
+  curvature: 50      # 進入路曲率を見る区間[m]
+  builtup_density: 120  # 建蔽率を測る半径[m]
+  control: 25        # 交通制御の有無を見る半径[m]
+  crossing: 30       # 横断歩道を数える半径[m]
+
+# 0–1正規化の閾値
+thresholds:
+  sight_cap: 0.6       # 視距三角形遮蔽の物理上限(道路コリドーは常に開くため1.0には達しない)
+  setback_full: 8.0    # 角の建物がこの距離以下から危険が立ち上がる[m]
+  setback_safe: 1.0    # この距離で最大[m]
+  density_cap: 0.45    # 建蔽率がこの値で見通しリスク最大
+  sinu_span: 0.25      # sinuosity-1 がこの値で曲率リスク最大
+  turn_cap: 80         # 区間総屈曲[deg]がこの値で最大
+  skew_cap: 45         # 角度ズレ[deg]がこの値で最大
+  angle_safe: 75       # 最小脚角がこの値以上なら鋭角リスク0[deg]
+  angle_full: 20       # この値以下で最大[deg]
+  width_diff_cap: 6.0  # 幅員差[m]がこの値で最大
+  ped_cap: 3           # 横断歩道数がこの値で最大
+  school_range: 300    # 学校からこの距離以内で近接リスクが立つ[m]
+  conflict_cap: 40     # 交錯点数がこの値で最大
+
+# 3本柱と柱内重み（各柱内の features は合計1.0）
+pillars:
+  vis:
+    weight: 0.45
+    features:
+      sight_obstruction: 0.45
+      corner_setback: 0.20
+      builtup_density: 0.15
+      approach_curvature: 0.20
+  geom:
+    weight: 0.35
+    features:
+      type_risk: 0.30
+      skew: 0.25
+      min_angle: 0.15
+      width_difference: 0.15
+      control_absence: 0.15
+  conf:
+    weight: 0.20
+    features:
+      ped_crossing: 0.30
+      school_proximity: 0.30
+      conflict_points: 0.25
+      cycle_mixing: 0.15
+
+# 非線形archetype加点（0–100スケールの加点）と veto。判定は物理単位の生値で行う。
+archetypes:
+  blind_T_sight: 0.45   # 盲T字路: 視距三角形遮蔽率(生値)がこの値超
+  blind_T_width: 4.5    # かつ最小幅員がこの値未満[m]
+  blind_T_pts: 16
+  wrap_setback_m: 3.0   # 巻き込み: 角の建物までの距離(生値[m])がこの値未満
+  wrap_pts: 8
+  skew_headon_dev: 25   # 斜め出会い頭: 交差角の直交ズレ(生値[deg])がこの値超
+  skew_headon_sight: 0.40
+  skew_headon_pts: 12
+  irregular_pts: 6
+  veto_sight: 0.60      # 無制御＋この遮蔽率(生値)超でスコア底上げ
+  veto_floor: 88
+
+reason_min_contrib: 3.0  # reason codeに載せる最小寄与(0-100換算)
+top_n: 12                # コンソール表示する上位件数
