@@ -5,6 +5,7 @@ __pycache__/
 node_modules/
 dist/
 tmp_qa/
+.vercel/
 
 # Local OSM/network cache
 cache/

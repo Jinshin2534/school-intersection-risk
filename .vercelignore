@@ -1,0 +1,9 @@
+.venv/
+node_modules/
+dist/
+cache/
+outputs/
+risk_model/__pycache__/
+tmp_qa/
+.DS_Store
+*.py[cod]
