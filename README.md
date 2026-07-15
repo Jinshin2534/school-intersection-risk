@@ -26,6 +26,24 @@ npm run dev
 `school_dist` はこの `area.lat/lon` を対象校中心として計算するため、周辺の別学校ではなく指定した学校への近接性を見られる。
 重み・閾値・視距(d1/d2)もすべて `config.yaml` に外出ししてあり、コードを触らず感度分析できる。
 
+## まちで、すれ違う（縁マッチング MVP）
+
+「角の質」スコアを転用した**"演出された偶然"で出会うデーティング MVP**。
+登録経路の時空間の重なりと角の質から、相性の良い二人が**良い角で自然に交差**するよう
+小さくナッジし、事後にリビール＆接続する。設計思想は `docs`（プラン）参照。
+
+```bash
+python3 run_encounter.py     # シード経路×角品質 → outputs_oin/encounters.json + corner_quality.csv
+npm run dev                  # http://127.0.0.1:5173/ 上部トグル「まちで、すれ違う」
+```
+
+- **角品質**は risk 側の「見通しの悪さ・無制御」を反転して評価（互いに見える／人通り／安全／分かりやすさ）。
+- **遭遇スコア** `enc = 100·space^ws·time^wt·quality^wq·compat^wc`（重み付き積＝どれか欠けたら≈0）。
+- 相性フィルタ（年齢帯/性別希望/恋愛可否）は**緩め**＝near-miss でも除外せず compat を下げるだけ。
+- 調整値は `encounter_model/config.json`、シードは `seeds/profiles.json` / `seeds/routes.json`。
+- 依存フリー（標準ライブラリのみ）。単体テスト: `python3 tests/test_matching.py`。
+- この環境は `.venv`/`yaml`/`pandas` が無いため、事前計算済み `outputs_oin/risk_ranking.csv` を角カタログとして使う。
+
 ## 出力（`outputs/`）
 
 | ファイル | 内容 |

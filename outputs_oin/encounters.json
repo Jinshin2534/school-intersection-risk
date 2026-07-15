@@ -1,0 +1,3411 @@
+{
+  "area": {
+    "name": "桜蔭中学校・高等学校(文京区本郷)",
+    "lat": 35.70357,
+    "lon": 139.75665
+  },
+  "params": {
+    "overlap_buffer_m": 45,
+    "time_window_min": 8,
+    "detour_cap_m": 160,
+    "nudge_time_cap_min": 3
+  },
+  "config": {
+    "match": {
+      "_comment": "誰と誰をぶつけるか。フィルタは緩め＝near-missでもcompatを下げるだけで除外しない。",
+      "overlap_buffer_m": 45,
+      "time_window_min": 8,
+      "age_band_slack": 1,
+      "vibe_weight": 0.5,
+      "compat_floor": 0.15
+    },
+    "nudge": {
+      "_comment": "小さなナッジ＝迂回距離と時刻ズレの上限。これを超える『偶然』は仕込まない。",
+      "detour_cap_m": 160,
+      "nudge_time_cap_min": 3
+    },
+    "score": {
+      "_comment": "遭遇スコア = 100 * space^ws * time^wt * quality^wq * compat^wc（重み付き積＝どれか欠けたら≈0）。",
+      "w_space": 1.0,
+      "w_time": 1.0,
+      "w_quality": 0.8,
+      "w_compat": 0.8
+    },
+    "corner_weights": {
+      "blindness": 0.4,
+      "corner_wall": 0.2,
+      "calm": 0.25,
+      "presence": 0.15
+    }
+  },
+  "profiles": [
+    {
+      "id": "u1",
+      "display_name": "はると",
+      "emoji": "🧑🏻",
+      "color": "#3b82f6",
+      "age_band": "25-29",
+      "gender": "male",
+      "seeking": "female",
+      "romance": "yes",
+      "vibe_tags": [
+        "cafe",
+        "bookstore",
+        "morning-walk"
+      ],
+      "bio": "朝は本屋かカフェに寄ってから出社。"
+    },
+    {
+      "id": "u2",
+      "display_name": "めい",
+      "emoji": "👩🏻",
+      "color": "#ec4899",
+      "age_band": "25-29",
+      "gender": "female",
+      "seeking": "male",
+      "romance": "yes",
+      "vibe_tags": [
+        "cafe",
+        "bookstore",
+        "jogging"
+      ],
+      "bio": "同じ本屋の常連。朝ラン派。"
+    },
+    {
+      "id": "u3",
+      "display_name": "れん",
+      "emoji": "🧑🏻‍🦱",
+      "color": "#6366f1",
+      "age_band": "30-34",
+      "gender": "male",
+      "seeking": "female",
+      "romance": "yes",
+      "vibe_tags": [
+        "coffee",
+        "camera",
+        "gallery"
+      ],
+      "bio": "喫茶とギャラリー巡り。カメラ片手に散歩。"
+    },
+    {
+      "id": "u4",
+      "display_name": "あおい",
+      "emoji": "👩🏻‍🦰",
+      "color": "#f97316",
+      "age_band": "25-29",
+      "gender": "female",
+      "seeking": "male",
+      "romance": "yes",
+      "vibe_tags": [
+        "coffee",
+        "gallery",
+        "cats"
+      ],
+      "bio": "コーヒーとアートが好き。猫に寄り道。"
+    },
+    {
+      "id": "u5",
+      "display_name": "そら",
+      "emoji": "🧑🏽",
+      "color": "#10b981",
+      "age_band": "20-24",
+      "gender": "male",
+      "seeking": "any",
+      "romance": "yes",
+      "vibe_tags": [
+        "music",
+        "ramen",
+        "bakery"
+      ],
+      "bio": "音楽とパン屋巡り。夜より朝型。"
+    },
+    {
+      "id": "u6",
+      "display_name": "ゆい",
+      "emoji": "👩🏽",
+      "color": "#a855f7",
+      "age_band": "20-24",
+      "gender": "female",
+      "seeking": "male",
+      "romance": "yes",
+      "vibe_tags": [
+        "music",
+        "bakery",
+        "running"
+      ],
+      "bio": "朝のパン屋とランが日課。ライブ好き。"
+    },
+    {
+      "id": "u7",
+      "display_name": "かえで",
+      "emoji": "🧑🏻‍🎨",
+      "color": "#0ea5e9",
+      "age_band": "30-34",
+      "gender": "male",
+      "seeking": "male",
+      "romance": "yes",
+      "vibe_tags": [
+        "coffee",
+        "gallery"
+      ],
+      "bio": "喫茶とギャラリー。れんと行動圏が重なる。"
+    },
+    {
+      "id": "u8",
+      "display_name": "なお",
+      "emoji": "👩🏻‍💼",
+      "color": "#e11d48",
+      "age_band": "25-29",
+      "gender": "female",
+      "seeking": "male",
+      "romance": "yes",
+      "vibe_tags": [
+        "cafe",
+        "bookstore"
+      ],
+      "bio": "はると好み。ただし夜型で行動圏が別。"
+    }
+  ],
+  "routes": [
+    {
+      "user_id": "u1",
+      "label": "朝の通勤(本郷西)",
+      "node_path": [
+        "222",
+        "197",
+        "46"
+      ],
+      "latlon": [
+        [
+          35.70299705000068,
+          139.75192094999164
+        ],
+        [
+          35.70239670000001,
+          139.7504719
+        ],
+        [
+          35.701952399999996,
+          139.7504581
+        ]
+      ],
+      "start": "08:00",
+      "end": "08:18",
+      "speed_mpm": 78.0
+    },
+    {
+      "user_id": "u2",
+      "label": "朝ラン→出社",
+      "node_path": [
+        "193",
+        "196",
+        "197",
+        "222"
+      ],
+      "latlon": [
+        [
+          35.7018766,
+          139.7515653
+        ],
+        [
+          35.7019096,
+          139.7511073
+        ],
+        [
+          35.70239670000001,
+          139.7504719
+        ],
+        [
+          35.70299705000068,
+          139.75192094999164
+        ]
+      ],
+      "start": "08:02",
+      "end": "08:22",
+      "speed_mpm": 75.0
+    },
+    {
+      "user_id": "u3",
+      "label": "喫茶に寄る朝",
+      "node_path": [
+        "140",
+        "122",
+        "104",
+        "115"
+      ],
+      "latlon": [
+        [
+          35.7053678,
+          139.7594203
+        ],
+        [
+          35.70433119999999,
+          139.7590654
+        ],
+        [
+          35.7037185,
+          139.7592229
+        ],
+        [
+          35.7034238,
+          139.7592766
+        ]
+      ],
+      "start": "08:05",
+      "end": "08:25",
+      "speed_mpm": 80.0
+    },
+    {
+      "user_id": "u4",
+      "label": "ギャラリー前を通る道",
+      "node_path": [
+        "100",
+        "122",
+        "123",
+        "151"
+      ],
+      "latlon": [
+        [
+          35.704161314876494,
+          139.75813007160068
+        ],
+        [
+          35.70433119999999,
+          139.7590654
+        ],
+        [
+          35.70446549999998,
+          139.7596903
+        ],
+        [
+          35.704597199999995,
+          139.7603028
+        ]
+      ],
+      "start": "08:06",
+      "end": "08:24",
+      "speed_mpm": 76.0
+    },
+    {
+      "user_id": "u5",
+      "label": "パン屋ルート(東)",
+      "node_path": [
+        "33",
+        "36",
+        "35",
+        "25"
+      ],
+      "latlon": [
+        [
+          35.70566475001006,
+          139.76083529999525
+        ],
+        [
+          35.70572239999999,
+          139.7612991
+        ],
+        [
+          35.705816299999995,
+          139.7619975
+        ],
+        [
+          35.705858799999994,
+          139.7624559
+        ]
+      ],
+      "start": "08:10",
+      "end": "08:30",
+      "speed_mpm": 82.0
+    },
+    {
+      "user_id": "u6",
+      "label": "朝ラン(東)",
+      "node_path": [
+        "137",
+        "142",
+        "25",
+        "24"
+      ],
+      "latlon": [
+        [
+          35.706416399999995,
+          139.7612252
+        ],
+        [
+          35.7061031,
+          139.7615835
+        ],
+        [
+          35.705858799999994,
+          139.7624559
+        ],
+        [
+          35.70492720000032,
+          139.7621235999974
+        ]
+      ],
+      "start": "08:12",
+      "end": "08:30",
+      "speed_mpm": 78.0
+    },
+    {
+      "user_id": "u7",
+      "label": "ギャラリー巡り(中央)",
+      "node_path": [
+        "174",
+        "102",
+        "122",
+        "98"
+      ],
+      "latlon": [
+        [
+          35.7032192,
+          139.7583337
+        ],
+        [
+          35.7035104,
+          139.7582692
+        ],
+        [
+          35.70433119999999,
+          139.7590654
+        ],
+        [
+          35.7052249,
+          139.758775
+        ]
+      ],
+      "start": "08:04",
+      "end": "08:24",
+      "speed_mpm": 77.0
+    },
+    {
+      "user_id": "u8",
+      "label": "夜の帰り道(東)",
+      "node_path": [
+        "23",
+        "25",
+        "35"
+      ],
+      "latlon": [
+        [
+          35.7054126,
+          139.7623006
+        ],
+        [
+          35.705858799999994,
+          139.7624559
+        ],
+        [
+          35.705816299999995,
+          139.7619975
+        ]
+      ],
+      "start": "18:00",
+      "end": "18:20",
+      "speed_mpm": 75.0
+    }
+  ],
+  "corners": [
+    {
+      "node_id": "73",
+      "lat": 35.700654400042254,
+      "lon": 139.7533115999435,
+      "type": "multi",
+      "degree": 5,
+      "quality": 0.7476,
+      "quality_score": 74.8,
+      "factors": {
+        "blindness": 0.984,
+        "corner_wall": 0.699,
+        "calm": 0.618,
+        "presence": 0.398
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "65",
+      "lat": 35.70181820003333,
+      "lon": 139.7540270999817,
+      "type": "multi",
+      "degree": 5,
+      "quality": 0.7856,
+      "quality_score": 78.6,
+      "factors": {
+        "blindness": 1.0,
+        "corner_wall": 0.648,
+        "calm": 0.468,
+        "presence": 0.926
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "37",
+      "lat": 35.70616625005871,
+      "lon": 139.76200864997227,
+      "type": "cross_skew",
+      "degree": 4,
+      "quality": 0.7279,
+      "quality_score": 72.8,
+      "factors": {
+        "blindness": 1.0,
+        "corner_wall": 0.555,
+        "calm": 0.628,
+        "presence": 0.4
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "74",
+      "lat": 35.70109535004342,
+      "lon": 139.7530721999512,
+      "type": "cross_skew",
+      "degree": 4,
+      "quality": 0.7495,
+      "quality_score": 74.9,
+      "factors": {
+        "blindness": 1.0,
+        "corner_wall": 0.634,
+        "calm": 0.651,
+        "presence": 0.4
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "159",
+      "lat": 35.70491440000612,
+      "lon": 139.75590309995962,
+      "type": "cross_skew",
+      "degree": 4,
+      "quality": 0.6093,
+      "quality_score": 60.9,
+      "factors": {
+        "blindness": 1.0,
+        "corner_wall": 0.0,
+        "calm": 0.509,
+        "presence": 0.546
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "165",
+      "lat": 35.70319535000286,
+      "lon": 139.75704125002304,
+      "type": "cross_skew",
+      "degree": 4,
+      "quality": 0.5937,
+      "quality_score": 59.4,
+      "factors": {
+        "blindness": 0.848,
+        "corner_wall": 0.179,
+        "calm": 0.523,
+        "presence": 0.585
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "173",
+      "lat": 35.70301679999999,
+      "lon": 139.7608915,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.7923,
+      "quality_score": 79.2,
+      "factors": {
+        "blindness": 1.0,
+        "corner_wall": 0.544,
+        "calm": 0.689,
+        "presence": 0.743
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "67",
+      "lat": 35.69994,
+      "lon": 139.75382420000003,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.699,
+      "quality_score": 69.9,
+      "factors": {
+        "blindness": 1.0,
+        "corner_wall": 0.382,
+        "calm": 0.651,
+        "presence": 0.4
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "105",
+      "lat": 35.7033631,
+      "lon": 139.7574932,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.6862,
+      "quality_score": 68.6,
+      "factors": {
+        "blindness": 1.0,
+        "corner_wall": 0.484,
+        "calm": 0.54,
+        "presence": 0.362
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "145",
+      "lat": 35.70504150000617,
+      "lon": 139.76167084999625,
+      "type": "cross_skew",
+      "degree": 4,
+      "quality": 0.7358,
+      "quality_score": 73.6,
+      "factors": {
+        "blindness": 1.0,
+        "corner_wall": 0.573,
+        "calm": 0.651,
+        "presence": 0.391
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "64",
+      "lat": 35.700128899999996,
+      "lon": 139.754348,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.7152,
+      "quality_score": 71.5,
+      "factors": {
+        "blindness": 1.0,
+        "corner_wall": 0.463,
+        "calm": 0.651,
+        "presence": 0.4
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "120",
+      "lat": 35.69998459999999,
+      "lon": 139.758276,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.7182,
+      "quality_score": 71.8,
+      "factors": {
+        "blindness": 1.0,
+        "corner_wall": 0.362,
+        "calm": 0.743,
+        "presence": 0.4
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "205",
+      "lat": 35.70027700000604,
+      "lon": 139.7580040500185,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.6703,
+      "quality_score": 67.0,
+      "factors": {
+        "blindness": 1.0,
+        "corner_wall": 0.122,
+        "calm": 0.743,
+        "presence": 0.4
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "203",
+      "lat": 35.7011484,
+      "lon": 139.7519638,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.7164,
+      "quality_score": 71.6,
+      "factors": {
+        "blindness": 1.0,
+        "corner_wall": 0.483,
+        "calm": 0.651,
+        "presence": 0.382
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "209",
+      "lat": 35.7007718,
+      "lon": 139.7521699,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.7875,
+      "quality_score": 78.7,
+      "factors": {
+        "blindness": 1.0,
+        "corner_wall": 0.732,
+        "calm": 0.743,
+        "presence": 0.368
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "135",
+      "lat": 35.70713655000137,
+      "lon": 139.7611454500119,
+      "type": "multi",
+      "degree": 5,
+      "quality": 0.7475,
+      "quality_score": 74.7,
+      "factors": {
+        "blindness": 0.92,
+        "corner_wall": 0.776,
+        "calm": 0.664,
+        "presence": 0.388
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "162",
+      "lat": 35.70441905000229,
+      "lon": 139.7559235000221,
+      "type": "cross_skew",
+      "degree": 4,
+      "quality": 0.591,
+      "quality_score": 59.1,
+      "factors": {
+        "blindness": 0.659,
+        "corner_wall": 0.666,
+        "calm": 0.558,
+        "presence": 0.364
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "193",
+      "lat": 35.7018766,
+      "lon": 139.7515653,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.6775,
+      "quality_score": 67.7,
+      "factors": {
+        "blindness": 0.922,
+        "corner_wall": 0.401,
+        "calm": 0.743,
+        "presence": 0.284
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "187",
+      "lat": 35.69970966843435,
+      "lon": 139.75754803590735,
+      "type": "multi",
+      "degree": 5,
+      "quality": 0.5329,
+      "quality_score": 53.3,
+      "factors": {
+        "blindness": 0.652,
+        "corner_wall": 0.029,
+        "calm": 0.468,
+        "presence": 0.994
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "96",
+      "lat": 35.7055536000045,
+      "lon": 139.7576719000319,
+      "type": "cross_skew",
+      "degree": 4,
+      "quality": 0.5689,
+      "quality_score": 56.9,
+      "factors": {
+        "blindness": 0.582,
+        "corner_wall": 0.549,
+        "calm": 0.665,
+        "presence": 0.4
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "164",
+      "lat": 35.70469966096761,
+      "lon": 139.75639580932733,
+      "type": "cross_skew",
+      "degree": 4,
+      "quality": 0.5127,
+      "quality_score": 51.3,
+      "factors": {
+        "blindness": 0.467,
+        "corner_wall": 0.455,
+        "calm": 0.464,
+        "presence": 0.791
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "100",
+      "lat": 35.704161314876494,
+      "lon": 139.75813007160068,
+      "type": "multi",
+      "degree": 5,
+      "quality": 0.5238,
+      "quality_score": 52.4,
+      "factors": {
+        "blindness": 0.706,
+        "corner_wall": 0.0,
+        "calm": 0.488,
+        "presence": 0.797
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "166",
+      "lat": 35.703932200000004,
+      "lon": 139.7568292,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.6589,
+      "quality_score": 65.9,
+      "factors": {
+        "blindness": 0.903,
+        "corner_wall": 0.432,
+        "calm": 0.615,
+        "presence": 0.384
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "8",
+      "lat": 35.706308299999996,
+      "lon": 139.7598147,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.8031,
+      "quality_score": 80.3,
+      "factors": {
+        "blindness": 1.0,
+        "corner_wall": 0.642,
+        "calm": 0.739,
+        "presence": 0.6
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "161",
+      "lat": 35.70433095000441,
+      "lon": 139.75548995003484,
+      "type": "cross_skew",
+      "degree": 4,
+      "quality": 0.4534,
+      "quality_score": 45.3,
+      "factors": {
+        "blindness": 0.464,
+        "corner_wall": 0.431,
+        "calm": 0.545,
+        "presence": 0.303
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "103",
+      "lat": 35.70379350000001,
+      "lon": 139.7582065,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.7499,
+      "quality_score": 75.0,
+      "factors": {
+        "blindness": 1.0,
+        "corner_wall": 0.568,
+        "calm": 0.71,
+        "presence": 0.392
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "213",
+      "lat": 35.70145879999999,
+      "lon": 139.7532567,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.7786,
+      "quality_score": 77.9,
+      "factors": {
+        "blindness": 1.0,
+        "corner_wall": 0.664,
+        "calm": 0.743,
+        "presence": 0.4
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "133",
+      "lat": 35.706917600000004,
+      "lon": 139.7615513,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.7469,
+      "quality_score": 74.7,
+      "factors": {
+        "blindness": 1.0,
+        "corner_wall": 0.449,
+        "calm": 0.789,
+        "presence": 0.4
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "5",
+      "lat": 35.707265748661634,
+      "lon": 139.7581381970329,
+      "type": "multi",
+      "degree": 5,
+      "quality": 0.4892,
+      "quality_score": 48.9,
+      "factors": {
+        "blindness": 0.391,
+        "corner_wall": 0.349,
+        "calm": 0.468,
+        "presence": 0.974
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "1",
+      "lat": 35.704239357490735,
+      "lon": 139.76180515120546,
+      "type": "multi",
+      "degree": 6,
+      "quality": 0.3924,
+      "quality_score": 39.2,
+      "factors": {
+        "blindness": 0.299,
+        "corner_wall": 0.0,
+        "calm": 0.514,
+        "presence": 0.963
+      },
+      "reasons": "ほどよい人の気配 ; 車で危なくない静かな道 ; 見通しが悪い(曲がり角で気づかず出会う)"
+    },
+    {
+      "node_id": "192",
+      "lat": 35.701526950000364,
+      "lon": 139.75297959999688,
+      "type": "cross_skew",
+      "degree": 4,
+      "quality": 0.7143,
+      "quality_score": 71.4,
+      "factors": {
+        "blindness": 1.0,
+        "corner_wall": 0.458,
+        "calm": 0.651,
+        "presence": 0.4
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "43",
+      "lat": 35.699451999999994,
+      "lon": 139.7547031,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.7373,
+      "quality_score": 73.7,
+      "factors": {
+        "blindness": 0.959,
+        "corner_wall": 0.278,
+        "calm": 0.593,
+        "presence": 1.0
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "3",
+      "lat": 35.7073804000017,
+      "lon": 139.7561231000136,
+      "type": "cross_skew",
+      "degree": 4,
+      "quality": 0.4651,
+      "quality_score": 46.5,
+      "factors": {
+        "blindness": 0.486,
+        "corner_wall": 0.0,
+        "calm": 0.501,
+        "presence": 0.971
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "210",
+      "lat": 35.6996276,
+      "lon": 139.7539996,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.7569,
+      "quality_score": 75.7,
+      "factors": {
+        "blindness": 1.0,
+        "corner_wall": 0.556,
+        "calm": 0.743,
+        "presence": 0.4
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "136",
+      "lat": 35.7064385,
+      "lon": 139.7615674,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.7834,
+      "quality_score": 78.3,
+      "factors": {
+        "blindness": 0.984,
+        "corner_wall": 0.664,
+        "calm": 0.789,
+        "presence": 0.4
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "33",
+      "lat": 35.70566475001006,
+      "lon": 139.76083529999525,
+      "type": "multi",
+      "degree": 5,
+      "quality": 0.5366,
+      "quality_score": 53.7,
+      "factors": {
+        "blindness": 0.688,
+        "corner_wall": 0.0,
+        "calm": 0.445,
+        "presence": 1.0
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "156",
+      "lat": 35.7031588,
+      "lon": 139.7558463,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.6397,
+      "quality_score": 64.0,
+      "factors": {
+        "blindness": 0.871,
+        "corner_wall": 0.385,
+        "calm": 0.682,
+        "presence": 0.293
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "142",
+      "lat": 35.7061031,
+      "lon": 139.7615835,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.7391,
+      "quality_score": 73.9,
+      "factors": {
+        "blindness": 0.926,
+        "corner_wall": 0.558,
+        "calm": 0.789,
+        "presence": 0.4
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "35",
+      "lat": 35.705816299999995,
+      "lon": 139.7619975,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.716,
+      "quality_score": 71.6,
+      "factors": {
+        "blindness": 0.9,
+        "corner_wall": 0.433,
+        "calm": 0.478,
+        "presence": 1.0
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "47",
+      "lat": 35.705468234556015,
+      "lon": 139.75456645405535,
+      "type": "multi",
+      "degree": 6,
+      "quality": 0.3116,
+      "quality_score": 31.2,
+      "factors": {
+        "blindness": 0.364,
+        "corner_wall": 0.0,
+        "calm": 0.519,
+        "presence": 0.243
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "153",
+      "lat": 35.705188299999996,
+      "lon": 139.7601459,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.7612,
+      "quality_score": 76.1,
+      "factors": {
+        "blindness": 1.0,
+        "corner_wall": 0.577,
+        "calm": 0.743,
+        "presence": 0.4
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "202",
+      "lat": 35.7013206,
+      "lon": 139.7537038,
+      "type": "multi",
+      "degree": 6,
+      "quality": 0.6267,
+      "quality_score": 62.7,
+      "factors": {
+        "blindness": 0.947,
+        "corner_wall": 0.168,
+        "calm": 0.618,
+        "presence": 0.397
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "225",
+      "lat": 35.70728249999999,
+      "lon": 139.7549637,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.6754,
+      "quality_score": 67.5,
+      "factors": {
+        "blindness": 0.978,
+        "corner_wall": 0.246,
+        "calm": 0.743,
+        "presence": 0.327
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "154",
+      "lat": 35.7055784,
+      "lon": 139.7603962,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.7302,
+      "quality_score": 73.0,
+      "factors": {
+        "blindness": 0.972,
+        "corner_wall": 0.215,
+        "calm": 0.593,
+        "presence": 1.0
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "60",
+      "lat": 35.700931800000006,
+      "lon": 139.7555153,
+      "type": "multi",
+      "degree": 5,
+      "quality": 0.4812,
+      "quality_score": 48.1,
+      "factors": {
+        "blindness": 0.556,
+        "corner_wall": 0.0,
+        "calm": 0.468,
+        "presence": 0.945
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "155",
+      "lat": 35.704718650002356,
+      "lon": 139.75686594998584,
+      "type": "cross_skew",
+      "degree": 4,
+      "quality": 0.4497,
+      "quality_score": 45.0,
+      "factors": {
+        "blindness": 0.537,
+        "corner_wall": 0.0,
+        "calm": 0.465,
+        "presence": 0.79
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "34",
+      "lat": 35.70475832417063,
+      "lon": 139.7612647485204,
+      "type": "cross_skew",
+      "degree": 4,
+      "quality": 0.5042,
+      "quality_score": 50.4,
+      "factors": {
+        "blindness": 0.583,
+        "corner_wall": 0.0,
+        "calm": 0.501,
+        "presence": 0.972
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "141",
+      "lat": 35.70567789999999,
+      "lon": 139.7586343,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.7036,
+      "quality_score": 70.4,
+      "factors": {
+        "blindness": 0.889,
+        "corner_wall": 0.457,
+        "calm": 0.786,
+        "presence": 0.4
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "63",
+      "lat": 35.70028380000168,
+      "lon": 139.75492000000878,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.6862,
+      "quality_score": 68.6,
+      "factors": {
+        "blindness": 0.934,
+        "corner_wall": 0.275,
+        "calm": 0.551,
+        "presence": 0.8
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "62",
+      "lat": 35.70088679999999,
+      "lon": 139.7562501,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.6932,
+      "quality_score": 69.3,
+      "factors": {
+        "blindness": 0.85,
+        "corner_wall": 0.602,
+        "calm": 0.743,
+        "presence": 0.313
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "199",
+      "lat": 35.7009558,
+      "lon": 139.7514166,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.6895,
+      "quality_score": 69.0,
+      "factors": {
+        "blindness": 0.987,
+        "corner_wall": 0.279,
+        "calm": 0.743,
+        "presence": 0.355
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "152",
+      "lat": 35.70468663471682,
+      "lon": 139.760717027022,
+      "type": "cross_skew",
+      "degree": 4,
+      "quality": 0.4383,
+      "quality_score": 43.8,
+      "factors": {
+        "blindness": 0.435,
+        "corner_wall": 0.0,
+        "calm": 0.596,
+        "presence": 0.77
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "168",
+      "lat": 35.703898800000005,
+      "lon": 139.7556066,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.629,
+      "quality_score": 62.9,
+      "factors": {
+        "blindness": 0.967,
+        "corner_wall": 0.308,
+        "calm": 0.528,
+        "presence": 0.323
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "179",
+      "lat": 35.7041848,
+      "lon": 139.7611276,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.7516,
+      "quality_score": 75.2,
+      "factors": {
+        "blindness": 0.952,
+        "corner_wall": 0.606,
+        "calm": 0.789,
+        "presence": 0.349
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "54",
+      "lat": 35.6997694,
+      "lon": 139.759906,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.6153,
+      "quality_score": 61.5,
+      "factors": {
+        "blindness": 0.836,
+        "corner_wall": 0.0,
+        "calm": 0.643,
+        "presence": 0.8
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "13",
+      "lat": 35.69968999999998,
+      "lon": 139.7556022,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.6614,
+      "quality_score": 66.1,
+      "factors": {
+        "blindness": 0.918,
+        "corner_wall": 0.184,
+        "calm": 0.789,
+        "presence": 0.4
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "163",
+      "lat": 35.70422855000538,
+      "lon": 139.75499555003884,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.2493,
+      "quality_score": 24.9,
+      "factors": {
+        "blindness": 0.0,
+        "corner_wall": 0.0,
+        "calm": 0.504,
+        "presence": 0.821
+      },
+      "reasons": "車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "190",
+      "lat": 35.7018269,
+      "lon": 139.7521297,
+      "type": "cross_skew",
+      "degree": 4,
+      "quality": 0.4538,
+      "quality_score": 45.4,
+      "factors": {
+        "blindness": 0.501,
+        "corner_wall": 0.0,
+        "calm": 0.551,
+        "presence": 0.772
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "75",
+      "lat": 35.7005805,
+      "lon": 139.7516193,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.6697,
+      "quality_score": 67.0,
+      "factors": {
+        "blindness": 0.964,
+        "corner_wall": 0.233,
+        "calm": 0.743,
+        "presence": 0.346
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "170",
+      "lat": 35.70348289999998,
+      "lon": 139.760803,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.7271,
+      "quality_score": 72.7,
+      "factors": {
+        "blindness": 1.0,
+        "corner_wall": 0.396,
+        "calm": 0.789,
+        "presence": 0.338
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "148",
+      "lat": 35.70544970000001,
+      "lon": 139.7567019,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.5998,
+      "quality_score": 60.0,
+      "factors": {
+        "blindness": 0.925,
+        "corner_wall": 0.0,
+        "calm": 0.698,
+        "presence": 0.37
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "61",
+      "lat": 35.7011239,
+      "lon": 139.7561286,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.6226,
+      "quality_score": 62.3,
+      "factors": {
+        "blindness": 0.948,
+        "corner_wall": 0.093,
+        "calm": 0.731,
+        "presence": 0.281
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "104",
+      "lat": 35.7037185,
+      "lon": 139.7592229,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.677,
+      "quality_score": 67.7,
+      "factors": {
+        "blindness": 0.899,
+        "corner_wall": 0.398,
+        "calm": 0.755,
+        "presence": 0.327
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "28",
+      "lat": 35.7041377,
+      "lon": 139.7627887,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.6913,
+      "quality_score": 69.1,
+      "factors": {
+        "blindness": 0.924,
+        "corner_wall": 0.413,
+        "calm": 0.789,
+        "presence": 0.28
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "30",
+      "lat": 35.707522399999995,
+      "lon": 139.7606012,
+      "type": "multi",
+      "degree": 5,
+      "quality": 0.3783,
+      "quality_score": 37.8,
+      "factors": {
+        "blindness": 0.32,
+        "corner_wall": 0.0,
+        "calm": 0.415,
+        "presence": 0.977
+      },
+      "reasons": "ほどよい人の気配 ; 見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "115",
+      "lat": 35.7034238,
+      "lon": 139.7592766,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.6556,
+      "quality_score": 65.6,
+      "factors": {
+        "blindness": 0.906,
+        "corner_wall": 0.19,
+        "calm": 0.708,
+        "presence": 0.521
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "93",
+      "lat": 35.702769000000195,
+      "lon": 139.76094750000004,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.6427,
+      "quality_score": 64.3,
+      "factors": {
+        "blindness": 0.826,
+        "corner_wall": 0.197,
+        "calm": 0.546,
+        "presence": 0.909
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "92",
+      "lat": 35.70320500000042,
+      "lon": 139.76185405000408,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.4753,
+      "quality_score": 47.5,
+      "factors": {
+        "blindness": 0.605,
+        "corner_wall": 0.0,
+        "calm": 0.578,
+        "presence": 0.591
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "99",
+      "lat": 35.7068974,
+      "lon": 139.7572385,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.6272,
+      "quality_score": 62.7,
+      "factors": {
+        "blindness": 0.852,
+        "corner_wall": 0.207,
+        "calm": 0.743,
+        "presence": 0.394
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "180",
+      "lat": 35.6985466,
+      "lon": 139.7546373,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.6198,
+      "quality_score": 62.0,
+      "factors": {
+        "blindness": 0.839,
+        "corner_wall": 0.266,
+        "calm": 0.743,
+        "presence": 0.301
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "90",
+      "lat": 35.7031528,
+      "lon": 139.7624551,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.6821,
+      "quality_score": 68.2,
+      "factors": {
+        "blindness": 1.0,
+        "corner_wall": 0.361,
+        "calm": 0.628,
+        "presence": 0.353
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "57",
+      "lat": 35.701349099999995,
+      "lon": 139.7567649,
+      "type": "cross_skew",
+      "degree": 4,
+      "quality": 0.4288,
+      "quality_score": 42.9,
+      "factors": {
+        "blindness": 0.501,
+        "corner_wall": 0.0,
+        "calm": 0.524,
+        "presence": 0.65
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "24",
+      "lat": 35.70492720000032,
+      "lon": 139.7621235999974,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.5379,
+      "quality_score": 53.8,
+      "factors": {
+        "blindness": 0.679,
+        "corner_wall": 0.0,
+        "calm": 0.596,
+        "presence": 0.781
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "216",
+      "lat": 35.70237116750378,
+      "lon": 139.75540931504608,
+      "type": "multi",
+      "degree": 5,
+      "quality": 0.1832,
+      "quality_score": 18.3,
+      "factors": {
+        "blindness": 0.0,
+        "corner_wall": 0.0,
+        "calm": 0.261,
+        "presence": 0.787
+      },
+      "reasons": "ほどよい人の気配"
+    },
+    {
+      "node_id": "0",
+      "lat": 35.70175613170306,
+      "lon": 139.75518456684566,
+      "type": "multi",
+      "degree": 5,
+      "quality": 0.2687,
+      "quality_score": 26.9,
+      "factors": {
+        "blindness": 0.146,
+        "corner_wall": 0.0,
+        "calm": 0.466,
+        "presence": 0.625
+      },
+      "reasons": "車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "98",
+      "lat": 35.7052249,
+      "lon": 139.758775,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.6753,
+      "quality_score": 67.5,
+      "factors": {
+        "blindness": 0.837,
+        "corner_wall": 0.348,
+        "calm": 0.483,
+        "presence": 1.0
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "177",
+      "lat": 35.703975099999994,
+      "lon": 139.757182,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.6273,
+      "quality_score": 62.7,
+      "factors": {
+        "blindness": 0.897,
+        "corner_wall": 0.385,
+        "calm": 0.533,
+        "presence": 0.389
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "175",
+      "lat": 35.70312559999999,
+      "lon": 139.7576494,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.7042,
+      "quality_score": 70.4,
+      "factors": {
+        "blindness": 1.0,
+        "corner_wall": 0.503,
+        "calm": 0.598,
+        "presence": 0.36
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "178",
+      "lat": 35.7029681,
+      "lon": 139.76272930000002,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.6757,
+      "quality_score": 67.6,
+      "factors": {
+        "blindness": 0.897,
+        "corner_wall": 0.42,
+        "calm": 0.743,
+        "presence": 0.313
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "7",
+      "lat": 35.707426250000644,
+      "lon": 139.759655350006,
+      "type": "T_skew",
+      "degree": 3,
+      "quality": 0.5882,
+      "quality_score": 58.8,
+      "factors": {
+        "blindness": 0.792,
+        "corner_wall": 0.0,
+        "calm": 0.643,
+        "presence": 0.738
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "91",
+      "lat": 35.7027135,
+      "lon": 139.7614068,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.6369,
+      "quality_score": 63.7,
+      "factors": {
+        "blindness": 0.907,
+        "corner_wall": 0.107,
+        "calm": 0.67,
+        "presence": 0.566
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "22",
+      "lat": 35.70009369999998,
+      "lon": 139.7531149,
+      "type": "multi",
+      "degree": 6,
+      "quality": 0.4696,
+      "quality_score": 47.0,
+      "factors": {
+        "blindness": 0.638,
+        "corner_wall": 0.0,
+        "calm": 0.618,
+        "presence": 0.4
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "194",
+      "lat": 35.702311599999994,
+      "lon": 139.7518762,
+      "type": "cross_skew",
+      "degree": 4,
+      "quality": 0.4461,
+      "quality_score": 44.6,
+      "factors": {
+        "blindness": 0.49,
+        "corner_wall": 0.0,
+        "calm": 0.478,
+        "presence": 0.87
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "160",
+      "lat": 35.7048066,
+      "lon": 139.7553618,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.5925,
+      "quality_score": 59.3,
+      "factors": {
+        "blindness": 0.852,
+        "corner_wall": 0.33,
+        "calm": 0.568,
+        "presence": 0.293
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "127",
+      "lat": 35.70280050000001,
+      "lon": 139.7584213,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.6185,
+      "quality_score": 61.9,
+      "factors": {
+        "blindness": 0.777,
+        "corner_wall": 0.212,
+        "calm": 0.511,
+        "presence": 0.917
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "68",
+      "lat": 35.69931150000001,
+      "lon": 139.7541706,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.6546,
+      "quality_score": 65.5,
+      "factors": {
+        "blindness": 0.895,
+        "corner_wall": 0.195,
+        "calm": 0.551,
+        "presence": 0.8
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "102",
+      "lat": 35.7035104,
+      "lon": 139.7582692,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.7109,
+      "quality_score": 71.1,
+      "factors": {
+        "blindness": 0.984,
+        "corner_wall": 0.447,
+        "calm": 0.569,
+        "presence": 0.571
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "150",
+      "lat": 35.7050511,
+      "lon": 139.7595156,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.7237,
+      "quality_score": 72.4,
+      "factors": {
+        "blindness": 0.951,
+        "corner_wall": 0.603,
+        "calm": 0.651,
+        "presence": 0.4
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "174",
+      "lat": 35.7032192,
+      "lon": 139.7583337,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.6896,
+      "quality_score": 69.0,
+      "factors": {
+        "blindness": 0.887,
+        "corner_wall": 0.447,
+        "calm": 0.406,
+        "presence": 0.958
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "58",
+      "lat": 35.700653499999994,
+      "lon": 139.7547292,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.6466,
+      "quality_score": 64.7,
+      "factors": {
+        "blindness": 0.861,
+        "corner_wall": 0.135,
+        "calm": 0.501,
+        "presence": 1.0
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "97",
+      "lat": 35.704697800000005,
+      "lon": 139.7579475,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.5802,
+      "quality_score": 58.0,
+      "factors": {
+        "blindness": 0.822,
+        "corner_wall": 0.117,
+        "calm": 0.679,
+        "presence": 0.389
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "196",
+      "lat": 35.7019096,
+      "lon": 139.7511073,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.5951,
+      "quality_score": 59.5,
+      "factors": {
+        "blindness": 0.86,
+        "corner_wall": 0.0,
+        "calm": 0.501,
+        "presence": 0.839
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "146",
+      "lat": 35.7060595,
+      "lon": 139.7612617,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.7448,
+      "quality_score": 74.5,
+      "factors": {
+        "blindness": 1.0,
+        "corner_wall": 0.523,
+        "calm": 0.72,
+        "presence": 0.4
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "70",
+      "lat": 35.70027059999999,
+      "lon": 139.7536451,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.6859,
+      "quality_score": 68.6,
+      "factors": {
+        "blindness": 1.0,
+        "corner_wall": 0.316,
+        "calm": 0.651,
+        "presence": 0.4
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "181",
+      "lat": 35.69893489999999,
+      "lon": 139.7559053,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.6934,
+      "quality_score": 69.3,
+      "factors": {
+        "blindness": 0.97,
+        "corner_wall": 0.409,
+        "calm": 0.696,
+        "presence": 0.331
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "6",
+      "lat": 35.707327250001015,
+      "lon": 139.75710770000748,
+      "type": "T_skew",
+      "degree": 3,
+      "quality": 0.5379,
+      "quality_score": 53.8,
+      "factors": {
+        "blindness": 0.611,
+        "corner_wall": 0.0,
+        "calm": 0.593,
+        "presence": 0.969
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "101",
+      "lat": 35.7045744,
+      "lon": 139.7571148,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.413,
+      "quality_score": 41.3,
+      "factors": {
+        "blindness": 0.392,
+        "corner_wall": 0.0,
+        "calm": 0.553,
+        "presence": 0.786
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "176",
+      "lat": 35.7030794,
+      "lon": 139.7613344,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.7387,
+      "quality_score": 73.9,
+      "factors": {
+        "blindness": 1.0,
+        "corner_wall": 0.609,
+        "calm": 0.628,
+        "presence": 0.4
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "121",
+      "lat": 35.6993678,
+      "lon": 139.7585737,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.6588,
+      "quality_score": 65.9,
+      "factors": {
+        "blindness": 0.743,
+        "corner_wall": 0.262,
+        "calm": 0.639,
+        "presence": 0.996
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "137",
+      "lat": 35.706416399999995,
+      "lon": 139.7612252,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.7382,
+      "quality_score": 73.8,
+      "factors": {
+        "blindness": 1.0,
+        "corner_wall": 0.521,
+        "calm": 0.696,
+        "presence": 0.4
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "183",
+      "lat": 35.6993411,
+      "lon": 139.75707200000002,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.7009,
+      "quality_score": 70.1,
+      "factors": {
+        "blindness": 0.958,
+        "corner_wall": 0.229,
+        "calm": 0.501,
+        "presence": 0.978
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "31",
+      "lat": 35.7055039,
+      "lon": 139.7600572,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.6885,
+      "quality_score": 68.8,
+      "factors": {
+        "blindness": 0.894,
+        "corner_wall": 0.279,
+        "calm": 0.501,
+        "presence": 1.0
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "36",
+      "lat": 35.70572239999999,
+      "lon": 139.7612991,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.7139,
+      "quality_score": 71.4,
+      "factors": {
+        "blindness": 0.939,
+        "corner_wall": 0.432,
+        "calm": 0.528,
+        "presence": 0.8
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "4",
+      "lat": 35.707438499999995,
+      "lon": 139.7557257,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.4026,
+      "quality_score": 40.3,
+      "factors": {
+        "blindness": 0.294,
+        "corner_wall": 0.0,
+        "calm": 0.57,
+        "presence": 0.95
+      },
+      "reasons": "車で危なくない静かな道 ; ほどよい人の気配 ; 見通しが悪い(曲がり角で気づかず出会う)"
+    },
+    {
+      "node_id": "66",
+      "lat": 35.700459599999995,
+      "lon": 139.7541746,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.6571,
+      "quality_score": 65.7,
+      "factors": {
+        "blindness": 0.884,
+        "corner_wall": 0.405,
+        "calm": 0.651,
+        "presence": 0.4
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "125",
+      "lat": 35.70491390000001,
+      "lon": 139.7588772,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.7154,
+      "quality_score": 71.5,
+      "factors": {
+        "blindness": 1.0,
+        "corner_wall": 0.499,
+        "calm": 0.626,
+        "presence": 0.394
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "95",
+      "lat": 35.705005400000005,
+      "lon": 139.7578487,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.5114,
+      "quality_score": 51.1,
+      "factors": {
+        "blindness": 0.627,
+        "corner_wall": 0.016,
+        "calm": 0.447,
+        "presence": 0.97
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "138",
+      "lat": 35.7070454,
+      "lon": 139.7607242,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.5252,
+      "quality_score": 52.5,
+      "factors": {
+        "blindness": 0.629,
+        "corner_wall": 0.0,
+        "calm": 0.739,
+        "presence": 0.594
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "27",
+      "lat": 35.704707000000276,
+      "lon": 139.76301004999755,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.6405,
+      "quality_score": 64.0,
+      "factors": {
+        "blindness": 0.744,
+        "corner_wall": 0.525,
+        "calm": 0.789,
+        "presence": 0.271
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "59",
+      "lat": 35.7010636,
+      "lon": 139.7545221,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.461,
+      "quality_score": 46.1,
+      "factors": {
+        "blindness": 0.531,
+        "corner_wall": 0.039,
+        "calm": 0.743,
+        "presence": 0.367
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "124",
+      "lat": 35.704004600000005,
+      "lon": 139.7591726,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.7011,
+      "quality_score": 70.1,
+      "factors": {
+        "blindness": 0.971,
+        "corner_wall": 0.383,
+        "calm": 0.613,
+        "presence": 0.553
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "139",
+      "lat": 35.70638569999999,
+      "lon": 139.7608017,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.6011,
+      "quality_score": 60.1,
+      "factors": {
+        "blindness": 0.772,
+        "corner_wall": 0.0,
+        "calm": 0.689,
+        "presence": 0.8
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "126",
+      "lat": 35.70278979999999,
+      "lon": 139.7593911,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.577,
+      "quality_score": 57.7,
+      "factors": {
+        "blindness": 0.75,
+        "corner_wall": 0.049,
+        "calm": 0.527,
+        "presence": 0.902
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "149",
+      "lat": 35.7058109,
+      "lon": 139.7565942,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.625,
+      "quality_score": 62.5,
+      "factors": {
+        "blindness": 0.801,
+        "corner_wall": 0.325,
+        "calm": 0.718,
+        "presence": 0.4
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "198",
+      "lat": 35.6996013,
+      "lon": 139.7552719,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.5734,
+      "quality_score": 57.3,
+      "factors": {
+        "blindness": 0.702,
+        "corner_wall": 0.0,
+        "calm": 0.57,
+        "presence": 1.0
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "87",
+      "lat": 35.70175195005946,
+      "lon": 139.76209795005582,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.208,
+      "quality_score": 20.8,
+      "factors": {
+        "blindness": 0.0,
+        "corner_wall": 0.0,
+        "calm": 0.58,
+        "presence": 0.421
+      },
+      "reasons": "車で危なくない静かな道"
+    },
+    {
+      "node_id": "118",
+      "lat": 35.7019352,
+      "lon": 139.7577385,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.5079,
+      "quality_score": 50.8,
+      "factors": {
+        "blindness": 0.728,
+        "corner_wall": 0.0,
+        "calm": 0.646,
+        "presence": 0.368
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "41",
+      "lat": 35.69952179999999,
+      "lon": 139.754963,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.5527,
+      "quality_score": 55.3,
+      "factors": {
+        "blindness": 0.461,
+        "corner_wall": 0.349,
+        "calm": 0.593,
+        "presence": 1.0
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "169",
+      "lat": 35.703801999999996,
+      "lon": 139.7551281,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.4616,
+      "quality_score": 46.2,
+      "factors": {
+        "blindness": 0.617,
+        "corner_wall": 0.0,
+        "calm": 0.59,
+        "presence": 0.448
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "184",
+      "lat": 35.7001074,
+      "lon": 139.7571513,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.5533,
+      "quality_score": 55.3,
+      "factors": {
+        "blindness": 0.592,
+        "corner_wall": 0.091,
+        "calm": 0.593,
+        "presence": 1.0
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "56",
+      "lat": 35.7011283,
+      "lon": 139.7582922,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.476,
+      "quality_score": 47.6,
+      "factors": {
+        "blindness": 0.612,
+        "corner_wall": 0.0,
+        "calm": 0.67,
+        "presence": 0.423
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "208",
+      "lat": 35.700935,
+      "lon": 139.7526256,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.501,
+      "quality_score": 50.1,
+      "factors": {
+        "blindness": 0.608,
+        "corner_wall": 0.0,
+        "calm": 0.551,
+        "presence": 0.8
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "42",
+      "lat": 35.6987672,
+      "lon": 139.7553468,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.6025,
+      "quality_score": 60.3,
+      "factors": {
+        "blindness": 0.803,
+        "corner_wall": 0.057,
+        "calm": 0.643,
+        "presence": 0.727
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "32",
+      "lat": 35.7063879,
+      "lon": 139.7606974,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.564,
+      "quality_score": 56.4,
+      "factors": {
+        "blindness": 0.68,
+        "corner_wall": 0.0,
+        "calm": 0.689,
+        "presence": 0.8
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "119",
+      "lat": 35.699507499999996,
+      "lon": 139.75879760000004,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.51,
+      "quality_score": 51.0,
+      "factors": {
+        "blindness": 0.547,
+        "corner_wall": 0.0,
+        "calm": 0.57,
+        "presence": 0.991
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "189",
+      "lat": 35.69910869999998,
+      "lon": 139.7581512,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.4936,
+      "quality_score": 49.4,
+      "factors": {
+        "blindness": 0.546,
+        "corner_wall": 0.0,
+        "calm": 0.501,
+        "presence": 1.0
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "171",
+      "lat": 35.704156499999996,
+      "lon": 139.7606689,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.713,
+      "quality_score": 71.3,
+      "factors": {
+        "blindness": 0.973,
+        "corner_wall": 0.505,
+        "calm": 0.696,
+        "presence": 0.326
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "186",
+      "lat": 35.69884069999999,
+      "lon": 139.757516,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.5801,
+      "quality_score": 58.0,
+      "factors": {
+        "blindness": 0.778,
+        "corner_wall": 0.0,
+        "calm": 0.501,
+        "presence": 0.958
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "144",
+      "lat": 35.7075446,
+      "lon": 139.7611172,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.5418,
+      "quality_score": 54.2,
+      "factors": {
+        "blindness": 0.7,
+        "corner_wall": 0.0,
+        "calm": 0.596,
+        "presence": 0.752
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "26",
+      "lat": 35.7046354,
+      "lon": 139.7620049,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.5028,
+      "quality_score": 50.3,
+      "factors": {
+        "blindness": 0.484,
+        "corner_wall": 0.0,
+        "calm": 0.639,
+        "presence": 0.996
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "157",
+      "lat": 35.7030557,
+      "lon": 139.7553623,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.4616,
+      "quality_score": 46.2,
+      "factors": {
+        "blindness": 0.588,
+        "corner_wall": 0.0,
+        "calm": 0.654,
+        "presence": 0.419
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "172",
+      "lat": 35.70353699999999,
+      "lon": 139.7612471,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.6785,
+      "quality_score": 67.9,
+      "factors": {
+        "blindness": 0.955,
+        "corner_wall": 0.436,
+        "calm": 0.628,
+        "presence": 0.349
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; 角に壁・建物(回り込んでぶつかる)"
+    },
+    {
+      "node_id": "89",
+      "lat": 35.70270019999999,
+      "lon": 139.7619139,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.3776,
+      "quality_score": 37.8,
+      "factors": {
+        "blindness": 0.326,
+        "corner_wall": 0.0,
+        "calm": 0.528,
+        "presence": 0.767
+      },
+      "reasons": "車で危なくない静かな道 ; 見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配"
+    },
+    {
+      "node_id": "25",
+      "lat": 35.705858799999994,
+      "lon": 139.7624559,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.4423,
+      "quality_score": 44.2,
+      "factors": {
+        "blindness": 0.432,
+        "corner_wall": 0.0,
+        "calm": 0.478,
+        "presence": 1.0
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "140",
+      "lat": 35.7053678,
+      "lon": 139.7594203,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.5993,
+      "quality_score": 59.9,
+      "factors": {
+        "blindness": 0.724,
+        "corner_wall": 0.319,
+        "calm": 0.743,
+        "presence": 0.4
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "158",
+      "lat": 35.70520489999999,
+      "lon": 139.7553544,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.4177,
+      "quality_score": 41.8,
+      "factors": {
+        "blindness": 0.459,
+        "corner_wall": 0.0,
+        "calm": 0.628,
+        "presence": 0.514
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "185",
+      "lat": 35.70067949999999,
+      "lon": 139.7569682,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.4536,
+      "quality_score": 45.4,
+      "factors": {
+        "blindness": 0.492,
+        "corner_wall": 0.0,
+        "calm": 0.693,
+        "presence": 0.556
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "16",
+      "lat": 35.6991268,
+      "lon": 139.7564731,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.4616,
+      "quality_score": 46.2,
+      "factors": {
+        "blindness": 0.537,
+        "corner_wall": 0.0,
+        "calm": 0.528,
+        "presence": 0.767
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "222",
+      "lat": 35.70299705000068,
+      "lon": 139.75192094999164,
+      "type": "T_skew",
+      "degree": 3,
+      "quality": 0.2629,
+      "quality_score": 26.3,
+      "factors": {
+        "blindness": 0.024,
+        "corner_wall": 0.0,
+        "calm": 0.502,
+        "presence": 0.851
+      },
+      "reasons": "ほどよい人の気配 ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "9",
+      "lat": 35.6991635,
+      "lon": 139.7536007,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.4741,
+      "quality_score": 47.4,
+      "factors": {
+        "blindness": 0.512,
+        "corner_wall": 0.0,
+        "calm": 0.478,
+        "presence": 0.998
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "117",
+      "lat": 35.701969500000004,
+      "lon": 139.7585796,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.4119,
+      "quality_score": 41.2,
+      "factors": {
+        "blindness": 0.485,
+        "corner_wall": 0.0,
+        "calm": 0.645,
+        "presence": 0.378
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "122",
+      "lat": 35.70433119999999,
+      "lon": 139.7590654,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.4373,
+      "quality_score": 43.7,
+      "factors": {
+        "blindness": 0.41,
+        "corner_wall": 0.0,
+        "calm": 0.513,
+        "presence": 0.968
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "217",
+      "lat": 35.7047721,
+      "lon": 139.7548288,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.3862,
+      "quality_score": 38.6,
+      "factors": {
+        "blindness": 0.468,
+        "corner_wall": 0.0,
+        "calm": 0.676,
+        "presence": 0.2
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "12",
+      "lat": 35.6998198,
+      "lon": 139.7560828,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.3901,
+      "quality_score": 39.0,
+      "factors": {
+        "blindness": 0.348,
+        "corner_wall": 0.0,
+        "calm": 0.528,
+        "presence": 0.794
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "10",
+      "lat": 35.69944219999999,
+      "lon": 139.7534491,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.469,
+      "quality_score": 46.9,
+      "factors": {
+        "blindness": 0.517,
+        "corner_wall": 0.0,
+        "calm": 0.693,
+        "presence": 0.593
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "71",
+      "lat": 35.7004882,
+      "lon": 139.7528715,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.4871,
+      "quality_score": 48.7,
+      "factors": {
+        "blindness": 0.603,
+        "corner_wall": 0.0,
+        "calm": 0.743,
+        "presence": 0.4
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "206",
+      "lat": 35.70100639999999,
+      "lon": 139.7568715,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.5304,
+      "quality_score": 53.0,
+      "factors": {
+        "blindness": 0.707,
+        "corner_wall": 0.092,
+        "calm": 0.736,
+        "presence": 0.302
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "21",
+      "lat": 35.6997517,
+      "lon": 139.7532795,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.4807,
+      "quality_score": 48.1,
+      "factors": {
+        "blindness": 0.587,
+        "corner_wall": 0.0,
+        "calm": 0.743,
+        "presence": 0.4
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "69",
+      "lat": 35.6997234,
+      "lon": 139.7520925,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.5389,
+      "quality_score": 53.9,
+      "factors": {
+        "blindness": 0.67,
+        "corner_wall": 0.191,
+        "calm": 0.743,
+        "presence": 0.313
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "23",
+      "lat": 35.7054126,
+      "lon": 139.7623006,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.5103,
+      "quality_score": 51.0,
+      "factors": {
+        "blindness": 0.589,
+        "corner_wall": 0.0,
+        "calm": 0.739,
+        "presence": 0.6
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "218",
+      "lat": 35.70725229999999,
+      "lon": 139.75404360000002,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.3527,
+      "quality_score": 35.3,
+      "factors": {
+        "blindness": 0.282,
+        "corner_wall": 0.0,
+        "calm": 0.72,
+        "presence": 0.4
+      },
+      "reasons": "車で危なくない静かな道 ; 見通しが悪い(曲がり角で気づかず出会う)"
+    },
+    {
+      "node_id": "94",
+      "lat": 35.703504599999995,
+      "lon": 139.7628106,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.4839,
+      "quality_score": 48.4,
+      "factors": {
+        "blindness": 0.608,
+        "corner_wall": 0.0,
+        "calm": 0.67,
+        "presence": 0.487
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "2",
+      "lat": 35.7036051,
+      "lon": 139.7618054,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.4608,
+      "quality_score": 46.1,
+      "factors": {
+        "blindness": 0.524,
+        "corner_wall": 0.0,
+        "calm": 0.67,
+        "presence": 0.559
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "111",
+      "lat": 35.707431199999995,
+      "lon": 139.7538222,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.3657,
+      "quality_score": 36.6,
+      "factors": {
+        "blindness": 0.314,
+        "corner_wall": 0.0,
+        "calm": 0.72,
+        "presence": 0.4
+      },
+      "reasons": "車で危なくない静かな道 ; 見通しが悪い(曲がり角で気づかず出会う)"
+    },
+    {
+      "node_id": "191",
+      "lat": 35.70131320000001,
+      "lon": 139.7524235,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.4753,
+      "quality_score": 47.5,
+      "factors": {
+        "blindness": 0.588,
+        "corner_wall": 0.0,
+        "calm": 0.601,
+        "presence": 0.6
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "14",
+      "lat": 35.69997719999999,
+      "lon": 139.7567013,
+      "type": "cross",
+      "degree": 4,
+      "quality": 0.5134,
+      "quality_score": 51.3,
+      "factors": {
+        "blindness": 0.747,
+        "corner_wall": 0.0,
+        "calm": 0.628,
+        "presence": 0.384
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道"
+    },
+    {
+      "node_id": "55",
+      "lat": 35.700791800000005,
+      "lon": 139.7603675,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.404,
+      "quality_score": 40.4,
+      "factors": {
+        "blindness": 0.338,
+        "corner_wall": 0.0,
+        "calm": 0.643,
+        "presence": 0.72
+      },
+      "reasons": "車で危なくない静かな道 ; 見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配"
+    },
+    {
+      "node_id": "123",
+      "lat": 35.70446549999998,
+      "lon": 139.7596903,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.4014,
+      "quality_score": 40.1,
+      "factors": {
+        "blindness": 0.408,
+        "corner_wall": 0.0,
+        "calm": 0.739,
+        "presence": 0.356
+      },
+      "reasons": "車で危なくない静かな道 ; 見通しが悪い(曲がり角で気づかず出会う)"
+    },
+    {
+      "node_id": "116",
+      "lat": 35.70198440000001,
+      "lon": 139.7595316,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.4262,
+      "quality_score": 42.6,
+      "factors": {
+        "blindness": 0.452,
+        "corner_wall": 0.0,
+        "calm": 0.739,
+        "presence": 0.406
+      },
+      "reasons": "車で危なくない静かな道 ; 見通しが悪い(曲がり角で気づかず出会う)"
+    },
+    {
+      "node_id": "151",
+      "lat": 35.704597199999995,
+      "lon": 139.7603028,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.4411,
+      "quality_score": 44.1,
+      "factors": {
+        "blindness": 0.421,
+        "corner_wall": 0.0,
+        "calm": 0.643,
+        "presence": 0.745
+      },
+      "reasons": "見通しが悪い(曲がり角で気づかず出会う) ; 車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "15",
+      "lat": 35.700504699999996,
+      "lon": 139.755727,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.274,
+      "quality_score": 27.4,
+      "factors": {
+        "blindness": 0.029,
+        "corner_wall": 0.0,
+        "calm": 0.693,
+        "presence": 0.593
+      },
+      "reasons": "車で危なくない静かな道 ; ほどよい人の気配"
+    },
+    {
+      "node_id": "88",
+      "lat": 35.7019415,
+      "lon": 139.7610764,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.2284,
+      "quality_score": 22.8,
+      "factors": {
+        "blindness": 0.0,
+        "corner_wall": 0.0,
+        "calm": 0.67,
+        "presence": 0.405
+      },
+      "reasons": "車で危なくない静かな道"
+    },
+    {
+      "node_id": "182",
+      "lat": 35.6985454,
+      "lon": 139.7567968,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.3535,
+      "quality_score": 35.4,
+      "factors": {
+        "blindness": 0.31,
+        "corner_wall": 0.0,
+        "calm": 0.743,
+        "presence": 0.291
+      },
+      "reasons": "車で危なくない静かな道 ; 見通しが悪い(曲がり角で気づかず出会う)"
+    },
+    {
+      "node_id": "195",
+      "lat": 35.7023619,
+      "lon": 139.7511435,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.2693,
+      "quality_score": 26.9,
+      "factors": {
+        "blindness": 0.044,
+        "corner_wall": 0.216,
+        "calm": 0.602,
+        "presence": 0.386
+      },
+      "reasons": "車で危なくない静かな道"
+    },
+    {
+      "node_id": "46",
+      "lat": 35.701952399999996,
+      "lon": 139.7504581,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.2268,
+      "quality_score": 22.7,
+      "factors": {
+        "blindness": 0.0,
+        "corner_wall": 0.0,
+        "calm": 0.67,
+        "presence": 0.394
+      },
+      "reasons": "車で危なくない静かな道"
+    },
+    {
+      "node_id": "197",
+      "lat": 35.70239670000001,
+      "lon": 139.7504719,
+      "type": "T",
+      "degree": 3,
+      "quality": 0.2384,
+      "quality_score": 23.8,
+      "factors": {
+        "blindness": 0.0,
+        "corner_wall": 0.0,
+        "calm": 0.502,
+        "presence": 0.752
+      },
+      "reasons": "車で危なくない静かな道 ; ほどよい人の気配"
+    }
+  ],
+  "pairs": [
+    {
+      "a": "u5",
+      "b": "u6",
+      "compat": 0.75,
+      "compat_breakdown": {
+        "seeking": 1.0,
+        "age_ok": 1.0,
+        "romance": 1.0,
+        "filter": 1.0,
+        "vibe": 0.5
+      },
+      "candidate_count": 5,
+      "candidate_nodes": [
+        "37",
+        "142",
+        "35",
+        "146",
+        "25"
+      ],
+      "best": {
+        "node_id": "35",
+        "enc": 48.7,
+        "factors": {
+          "space": 0.801,
+          "time": 1.0,
+          "quality": 0.716,
+          "compat": 0.75
+        },
+        "nudge": {
+          "feasible": true,
+          "detour_a_m": 0.0,
+          "detour_b_m": 35.7,
+          "shift_a_min": 0.95,
+          "shift_b_min": -0.95,
+          "residual_gap_min": 0.0,
+          "meet_min": 492.2
+        },
+        "corner_quality_score": 71.6,
+        "corner_reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 車で危なくない静かな道",
+        "lat": 35.705816299999995,
+        "lon": 139.7619975
+      }
+    },
+    {
+      "a": "u3",
+      "b": "u4",
+      "compat": 0.75,
+      "compat_breakdown": {
+        "seeking": 1.0,
+        "age_ok": 1.0,
+        "romance": 1.0,
+        "filter": 1.0,
+        "vibe": 0.5
+      },
+      "candidate_count": 2,
+      "candidate_nodes": [
+        "124",
+        "122"
+      ],
+      "best": {
+        "node_id": "122",
+        "enc": 41.0,
+        "factors": {
+          "space": 1.0,
+          "time": 1.0,
+          "quality": 0.437,
+          "compat": 0.75
+        },
+        "nudge": {
+          "feasible": true,
+          "detour_a_m": 0.0,
+          "detour_b_m": 0.0,
+          "shift_a_min": 0.33,
+          "shift_b_min": -0.33,
+          "residual_gap_min": 0.0,
+          "meet_min": 486.8
+        },
+        "corner_quality_score": 43.7,
+        "corner_reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 車で危なくない静かな道",
+        "lat": 35.70433119999999,
+        "lon": 139.7590654
+      }
+    },
+    {
+      "a": "u1",
+      "b": "u2",
+      "compat": 0.75,
+      "compat_breakdown": {
+        "seeking": 1.0,
+        "age_ok": 1.0,
+        "romance": 1.0,
+        "filter": 1.0,
+        "vibe": 0.5
+      },
+      "candidate_count": 4,
+      "candidate_nodes": [
+        "222",
+        "195",
+        "46",
+        "197"
+      ],
+      "best": {
+        "node_id": "222",
+        "enc": 27.3,
+        "factors": {
+          "space": 1.0,
+          "time": 1.0,
+          "quality": 0.263,
+          "compat": 0.75
+        },
+        "nudge": {
+          "feasible": true,
+          "detour_a_m": 0.0,
+          "detour_b_m": 0.0,
+          "shift_a_min": 2.78,
+          "shift_b_min": -2.78,
+          "residual_gap_min": 0.0,
+          "meet_min": 482.8
+        },
+        "corner_quality_score": 26.3,
+        "corner_reasons": "ほどよい人の気配 ; 車で危なくない静かな道",
+        "lat": 35.70299705000068,
+        "lon": 139.75192094999164
+      }
+    },
+    {
+      "a": "u3",
+      "b": "u7",
+      "compat": 0.231,
+      "compat_breakdown": {
+        "seeking": 0.15,
+        "age_ok": 1.0,
+        "romance": 1.0,
+        "filter": 0.277,
+        "vibe": 0.667
+      },
+      "candidate_count": 3,
+      "candidate_nodes": [
+        "125",
+        "124",
+        "122"
+      ],
+      "best": {
+        "node_id": "122",
+        "enc": 16.0,
+        "factors": {
+          "space": 1.0,
+          "time": 1.0,
+          "quality": 0.437,
+          "compat": 0.231
+        },
+        "nudge": {
+          "feasible": true,
+          "detour_a_m": 0.0,
+          "detour_b_m": 0.0,
+          "shift_a_min": -0.28,
+          "shift_b_min": 0.28,
+          "residual_gap_min": 0.0,
+          "meet_min": 486.2
+        },
+        "corner_quality_score": 43.7,
+        "corner_reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 車で危なくない静かな道",
+        "lat": 35.70433119999999,
+        "lon": 139.7590654
+      }
+    },
+    {
+      "a": "u4",
+      "b": "u7",
+      "compat": 0.231,
+      "compat_breakdown": {
+        "seeking": 0.15,
+        "age_ok": 1.0,
+        "romance": 1.0,
+        "filter": 0.277,
+        "vibe": 0.667
+      },
+      "candidate_count": 3,
+      "candidate_nodes": [
+        "103",
+        "124",
+        "122"
+      ],
+      "best": {
+        "node_id": "122",
+        "enc": 16.0,
+        "factors": {
+          "space": 1.0,
+          "time": 1.0,
+          "quality": 0.437,
+          "compat": 0.231
+        },
+        "nudge": {
+          "feasible": true,
+          "detour_a_m": 0.0,
+          "detour_b_m": 0.0,
+          "shift_a_min": -0.61,
+          "shift_b_min": 0.61,
+          "residual_gap_min": 0.0,
+          "meet_min": 486.5
+        },
+        "corner_quality_score": 43.7,
+        "corner_reasons": "見通しが悪い(曲がり角で気づかず出会う) ; ほどよい人の気配 ; 車で危なくない静かな道",
+        "lat": 35.70433119999999,
+        "lon": 139.7590654
+      }
+    },
+    {
+      "a": "u5",
+      "b": "u8",
+      "compat": 0.5,
+      "compat_breakdown": {
+        "seeking": 1.0,
+        "age_ok": 1.0,
+        "romance": 1.0,
+        "filter": 1.0,
+        "vibe": 0.0
+      },
+      "candidate_count": 3,
+      "candidate_nodes": [
+        "37",
+        "35",
+        "25"
+      ],
+      "best": null
+    },
+    {
+      "a": "u6",
+      "b": "u8",
+      "compat": 0.075,
+      "compat_breakdown": {
+        "seeking": 0.0,
+        "age_ok": 1.0,
+        "romance": 1.0,
+        "filter": 0.15,
+        "vibe": 0.0
+      },
+      "candidate_count": 4,
+      "candidate_nodes": [
+        "37",
+        "35",
+        "25",
+        "23"
+      ],
+      "best": null
+    }
+  ],
+  "personal": {
+    "u1": {
+      "probability": 27.3,
+      "contributing": [
+        {
+          "other": "u2",
+          "enc": 27.3,
+          "node_id": "222"
+        }
+      ]
+    },
+    "u2": {
+      "probability": 27.3,
+      "contributing": [
+        {
+          "other": "u1",
+          "enc": 27.3,
+          "node_id": "222"
+        }
+      ]
+    },
+    "u3": {
+      "probability": 50.4,
+      "contributing": [
+        {
+          "other": "u4",
+          "enc": 41.0,
+          "node_id": "122"
+        },
+        {
+          "other": "u7",
+          "enc": 16.0,
+          "node_id": "122"
+        }
+      ]
+    },
+    "u4": {
+      "probability": 50.4,
+      "contributing": [
+        {
+          "other": "u3",
+          "enc": 41.0,
+          "node_id": "122"
+        },
+        {
+          "other": "u7",
+          "enc": 16.0,
+          "node_id": "122"
+        }
+      ]
+    },
+    "u5": {
+      "probability": 48.7,
+      "contributing": [
+        {
+          "other": "u6",
+          "enc": 48.7,
+          "node_id": "35"
+        }
+      ]
+    },
+    "u6": {
+      "probability": 48.7,
+      "contributing": [
+        {
+          "other": "u5",
+          "enc": 48.7,
+          "node_id": "35"
+        }
+      ]
+    },
+    "u7": {
+      "probability": 29.4,
+      "contributing": [
+        {
+          "other": "u3",
+          "enc": 16.0,
+          "node_id": "122"
+        },
+        {
+          "other": "u4",
+          "enc": 16.0,
+          "node_id": "122"
+        }
+      ]
+    },
+    "u8": {
+      "probability": 0.0,
+      "contributing": []
+    }
+  },
+  "heatmap": {
+    "222": 27.3,
+    "122": 73.0,
+    "35": 48.7
+  }
+}
