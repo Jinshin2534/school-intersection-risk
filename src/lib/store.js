@@ -91,8 +91,19 @@ export async function setRouteActive(id, active) {
   return r;
 }
 
+// ---- 位置同意（armed確認レーンの前提・S-2 許可UX）------------------------
+// state: 'unknown'（未提示）| 'granted' | 'denied' | 'later'（あとで）
+export async function getLocationConsent() {
+  return read(`${NS}.loc`, { state: 'unknown' });
+}
+export async function setLocationConsent(state) {
+  const v = { state, ts: Date.now() };
+  write(`${NS}.loc`, v);
+  return v;
+}
+
 export async function resetAll() {
-  [K.user, K.anchors, K.routes].forEach((k) => localStorage.removeItem(k));
+  [K.user, K.anchors, K.routes, `${NS}.loc`].forEach((k) => localStorage.removeItem(k));
 }
 
 export const DAYS = [

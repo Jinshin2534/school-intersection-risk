@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Footprints, Plus, Pencil, Trash2, Home, Building2, Sparkles,
-  ChevronRight, Power, Camera, RotateCcw, X as XIcon,
+  ChevronRight, Power, Camera, RotateCcw, Navigation, ShieldCheck, RefreshCw,
 } from 'lucide-react';
 import PlaceSearch from './PlaceSearch.jsx';
 import MiniMap from './MiniMap.jsx';
@@ -9,6 +9,7 @@ import RouteBuilder from './RouteBuilder.jsx';
 import {
   loadUser, saveProfile, loadAnchors, saveAnchor,
   loadRoutes, upsertRoute, removeRoute, setRouteActive, resetAll,
+  getLocationConsent, setLocationConsent,
   VIBE_OPTIONS, DAYS,
 } from '../lib/store.js';
 import { computeCrossings, routePotential } from '../encounter/score.js';
@@ -216,6 +217,7 @@ export default function ProductionApp() {
   const [routes, setRoutes] = useState([]);
   const [editing, setEditing] = useState(null); // null | 'new' | route
   const [enmi, setEnmi] = useState(null);
+  const [locConsent, setLocConsent] = useState({ state: 'unknown' });
 
   useEffect(() => {
     (async () => {
@@ -223,9 +225,26 @@ export default function ProductionApp() {
       setUser(u);
       setAnchors(await loadAnchors());
       setRoutes(await loadRoutes());
+      setLocConsent(await getLocationConsent());
       setStep(u?.profile ? 'home' : 'profile');
     })();
   }, []);
+
+  // 位置許可（S-2）: プライミング後に実際のブラウザ許可を求める。拒否時は予測のみへdegrade。
+  async function requestLocation() {
+    if (!navigator.geolocation) {
+      setLocConsent(await setLocationConsent('denied'));
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      async () => setLocConsent(await setLocationConsent('granted')),
+      async () => setLocConsent(await setLocationConsent('denied')),
+      { enableHighAccuracy: false, timeout: 8000 },
+    );
+  }
+  async function laterLocation() {
+    setLocConsent(await setLocationConsent('later'));
+  }
 
   async function onProfile(profile) {
     const u = await saveProfile(profile);
@@ -294,6 +313,13 @@ export default function ProductionApp() {
     const corners = [...cornerMap.values()].sort((a, b) => b.quality_score - a.quality_score);
     setEnmi({ probability, potential, corners });
   }
+
+  // ホームに来たら自動で試算（H-1: ボタンを押させない）。経路が無ければクリア。
+  useEffect(() => {
+    if (step === 'home' && user?.profile && activeRoutes.length) runEnmi();
+    else if (!activeRoutes.length) setEnmi(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step, routes, user]);
 
   if (step === 'loading') return <div className="app-loading">読み込み中…</div>;
 
@@ -365,14 +391,34 @@ export default function ProductionApp() {
           />
         ) : (
           <div className="enmi-panel">
+            {(locConsent.state === 'unknown' || locConsent.state === 'later') && (
+              <div className="loc-prime">
+                <span className="loc-prime__icon"><Navigation size={18} /></span>
+                <div className="loc-prime__body">
+                  <strong>すれ違いを"事実"にする</strong>
+                  <p>ぶつかる瞬間だけ位置を使い、本当にすれ違えたかを確かめます。常に居場所を追いはしません。相手にあなたの位置は出しません。</p>
+                </div>
+                <div className="loc-prime__actions">
+                  <button type="button" className="loc-prime__allow" onClick={requestLocation}>位置を許可</button>
+                  <button type="button" className="loc-prime__later" onClick={laterLocation}>あとで</button>
+                </div>
+              </div>
+            )}
+            {locConsent.state === 'granted' && (
+              <div className="loc-status ok"><ShieldCheck size={15} /> 位置を確認に使えます（ぶつかる瞬間だけ）</div>
+            )}
+            {locConsent.state === 'denied' && (
+              <div className="loc-status off"><Navigation size={15} /> 位置なし＝予測のみで続けます。<button type="button" onClick={requestLocation}>許可する</button></div>
+            )}
+
             <div className="enmi-head">
               <div>
                 <p className="label">あなたの経路で</p>
-                <h2>街での縁を試算</h2>
-                <p className="enmi-sub">登録した{activeRoutes.length}本の経路で、同じ街を使う人と交差する見込みを計算します（予測ベース）。</p>
+                <h2>街での縁</h2>
+                <p className="enmi-sub">登録した{activeRoutes.length}本の経路から、同じ街を使う人と交差する見込みを表示します（予測ベース）。</p>
               </div>
-              <button type="button" className="enmi-run" onClick={runEnmi} disabled={!activeRoutes.length}>
-                <Sparkles size={16} /> 縁を試算
+              <button type="button" className="enmi-refresh" onClick={runEnmi} disabled={!activeRoutes.length} title="更新">
+                <RefreshCw size={16} /> 更新
               </button>
             </div>
 
