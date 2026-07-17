@@ -1,0 +1,50 @@
+[
+  {
+    "id": "u1", "display_name": "はると", "emoji": "🧑🏻", "color": "#3b82f6",
+    "age_band": "25-29", "gender": "male", "seeking": "female", "romance": "yes",
+    "vibe_tags": ["cafe", "bookstore", "morning-walk"],
+    "bio": "朝は本屋かカフェに寄ってから出社。"
+  },
+  {
+    "id": "u2", "display_name": "めい", "emoji": "👩🏻", "color": "#ec4899",
+    "age_band": "25-29", "gender": "female", "seeking": "male", "romance": "yes",
+    "vibe_tags": ["cafe", "bookstore", "jogging"],
+    "bio": "同じ本屋の常連。朝ラン派。"
+  },
+  {
+    "id": "u3", "display_name": "れん", "emoji": "🧑🏻‍🦱", "color": "#6366f1",
+    "age_band": "30-34", "gender": "male", "seeking": "female", "romance": "yes",
+    "vibe_tags": ["coffee", "camera", "gallery"],
+    "bio": "喫茶とギャラリー巡り。カメラ片手に散歩。"
+  },
+  {
+    "id": "u4", "display_name": "あおい", "emoji": "👩🏻‍🦰", "color": "#f97316",
+    "age_band": "25-29", "gender": "female", "seeking": "male", "romance": "yes",
+    "vibe_tags": ["coffee", "gallery", "cats"],
+    "bio": "コーヒーとアートが好き。猫に寄り道。"
+  },
+  {
+    "id": "u5", "display_name": "そら", "emoji": "🧑🏽", "color": "#10b981",
+    "age_band": "20-24", "gender": "male", "seeking": "any", "romance": "yes",
+    "vibe_tags": ["music", "ramen", "bakery"],
+    "bio": "音楽とパン屋巡り。夜より朝型。"
+  },
+  {
+    "id": "u6", "display_name": "ゆい", "emoji": "👩🏽", "color": "#a855f7",
+    "age_band": "20-24", "gender": "female", "seeking": "male", "romance": "yes",
+    "vibe_tags": ["music", "bakery", "running"],
+    "bio": "朝のパン屋とランが日課。ライブ好き。"
+  },
+  {
+    "id": "u7", "display_name": "かえで", "emoji": "🧑🏻‍🎨", "color": "#0ea5e9",
+    "age_band": "30-34", "gender": "male", "seeking": "male", "romance": "yes",
+    "vibe_tags": ["coffee", "gallery"],
+    "bio": "喫茶とギャラリー。れんと行動圏が重なる。"
+  },
+  {
+    "id": "u8", "display_name": "なお", "emoji": "👩🏻‍💼", "color": "#e11d48",
+    "age_band": "25-29", "gender": "female", "seeking": "male", "romance": "yes",
+    "vibe_tags": ["cafe", "bookstore"],
+    "bio": "はると好み。ただし夜型で行動圏が別。"
+  }
+]

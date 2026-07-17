@@ -1,0 +1,50 @@
+[
+  {
+    "user_id": "u1", "label": "朝の通勤(本郷西)",
+    "node_path": ["222", "197", "46"],
+    "time_window": { "days": ["mon"], "start": "08:00", "end": "08:18" },
+    "speed_mpm": 78
+  },
+  {
+    "user_id": "u2", "label": "朝ラン→出社",
+    "node_path": ["193", "196", "197", "222"],
+    "time_window": { "days": ["mon"], "start": "08:02", "end": "08:22" },
+    "speed_mpm": 75
+  },
+  {
+    "user_id": "u3", "label": "喫茶に寄る朝",
+    "node_path": ["140", "122", "104", "115"],
+    "time_window": { "days": ["mon"], "start": "08:05", "end": "08:25" },
+    "speed_mpm": 80
+  },
+  {
+    "user_id": "u4", "label": "ギャラリー前を通る道",
+    "node_path": ["100", "122", "123", "151"],
+    "time_window": { "days": ["mon"], "start": "08:06", "end": "08:24" },
+    "speed_mpm": 76
+  },
+  {
+    "user_id": "u5", "label": "パン屋ルート(東)",
+    "node_path": ["33", "36", "35", "25"],
+    "time_window": { "days": ["mon"], "start": "08:10", "end": "08:30" },
+    "speed_mpm": 82
+  },
+  {
+    "user_id": "u6", "label": "朝ラン(東)",
+    "node_path": ["137", "142", "25", "24"],
+    "time_window": { "days": ["mon"], "start": "08:12", "end": "08:30" },
+    "speed_mpm": 78
+  },
+  {
+    "user_id": "u7", "label": "ギャラリー巡り(中央)",
+    "node_path": ["174", "102", "122", "98"],
+    "time_window": { "days": ["mon"], "start": "08:04", "end": "08:24" },
+    "speed_mpm": 77
+  },
+  {
+    "user_id": "u8", "label": "夜の帰り道(東)",
+    "node_path": ["23", "25", "35"],
+    "time_window": { "days": ["mon"], "start": "18:00", "end": "18:20" },
+    "speed_mpm": 75
+  }
+]

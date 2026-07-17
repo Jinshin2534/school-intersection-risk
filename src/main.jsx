@@ -12,6 +12,8 @@ import {
   Search,
 } from 'lucide-react';
 import riskCsv from '../outputs_oin/risk_ranking.csv?raw';
+import EncounterApp from './encounter/EncounterApp.jsx';
+import ProductionApp from './app/ProductionApp.jsx';
 import './styles.css';
 
 const CENTER = [35.70357, 139.75665];
@@ -356,4 +358,25 @@ function App() {
   );
 }
 
-createRoot(document.getElementById('root')).render(<App />);
+function Root() {
+  const [mode, setMode] = useState('app');
+  return (
+    <>
+      <div className="mode-tabs" role="tablist">
+        <button type="button" className={mode === 'app' ? 'is-active' : ''} onClick={() => setMode('app')}>
+          アプリ
+        </button>
+        <button type="button" className={mode === 'risk' ? 'is-active' : ''} onClick={() => setMode('risk')}>
+          角の分析
+        </button>
+      </div>
+      {mode === 'app' && <ProductionApp />}
+      {mode === 'risk' && <App />}
+      {/* EncounterApp（縁マップ）は"すれ違い候補"を並べる内部エンジン可視化のため、
+          ブラインド原則に反するのでユーザー向けナビからは外す（コードは温存）。 */}
+      {false && <EncounterApp />}
+    </>
+  );
+}
+
+createRoot(document.getElementById('root')).render(<Root />);

@@ -1,0 +1,42 @@
+{
+  "_comment": "『演出された偶然』MVP の調整値。コードを触らずここだけで感度調整できる（risk側の config.yaml と同じ思想／依存を避けJSON）。",
+  "area": { "name": "桜蔭中学校・高等学校(文京区本郷)", "lat": 35.70357, "lon": 139.75665 },
+
+  "corner": {
+    "_comment": "良い『ぶつかり角』= 漫画の曲がり角。見通しの悪さ(気づかず出会う)を積極評価。ただし車の出会い頭になる大通りは避け、狭い静かな道×ほどよい人の気配で偶然と安全を担保。",
+    "sight_cap": 0.55,
+    "setback_cap": 8.0,
+    "width_cap": 11.0,
+    "conflict_cap": 100.0,
+    "ped_cap": 3,
+    "density_cap": 0.45,
+    "weights": { "blindness": 0.40, "corner_wall": 0.20, "calm": 0.25, "presence": 0.15 },
+    "reason_min": 0.08
+  },
+
+  "match": {
+    "_comment": "誰と誰をぶつけるか。フィルタは緩め＝near-missでもcompatを下げるだけで除外しない。",
+    "overlap_buffer_m": 45,
+    "time_window_min": 8,
+    "age_band_slack": 1,
+    "vibe_weight": 0.5,
+    "compat_floor": 0.15
+  },
+
+  "nudge": {
+    "_comment": "小さなナッジ＝迂回距離と時刻ズレの上限。これを超える『偶然』は仕込まない。",
+    "detour_cap_m": 160,
+    "nudge_time_cap_min": 3
+  },
+
+  "score": {
+    "_comment": "遭遇スコア = 100 * space^ws * time^wt * quality^wq * compat^wc（重み付き積＝どれか欠けたら≈0）。",
+    "w_space": 1.0,
+    "w_time": 1.0,
+    "w_quality": 0.8,
+    "w_compat": 0.8,
+    "potential_top_k": 5
+  },
+
+  "top_n": 8
+}
