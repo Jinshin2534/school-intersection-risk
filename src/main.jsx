@@ -12,8 +12,7 @@ import {
   Search,
 } from 'lucide-react';
 import riskCsv from '../outputs_oin/risk_ranking.csv?raw';
-import EncounterApp from './encounter/EncounterApp.jsx';
-import ProductionApp from './app/ProductionApp.jsx';
+import MatchingApp from './app/MatchingApp.jsx';
 import './styles.css';
 
 const CENTER = [35.70357, 139.75665];
@@ -358,23 +357,21 @@ function App() {
   );
 }
 
+// このブランチ = マッチングアプリ（人が見える: 縁カード→リビール→つながる→チャット）。
 function Root() {
-  const [mode, setMode] = useState('app');
+  const [mode, setMode] = useState('matching');
   return (
     <>
       <div className="mode-tabs" role="tablist">
-        <button type="button" className={mode === 'app' ? 'is-active' : ''} onClick={() => setMode('app')}>
-          アプリ
+        <button type="button" className={mode === 'matching' ? 'is-active' : ''} onClick={() => setMode('matching')}>
+          マッチング
         </button>
         <button type="button" className={mode === 'risk' ? 'is-active' : ''} onClick={() => setMode('risk')}>
-          角の分析
+          角の分析（dev）
         </button>
       </div>
-      {mode === 'app' && <ProductionApp />}
+      {mode === 'matching' && <MatchingApp />}
       {mode === 'risk' && <App />}
-      {/* EncounterApp（縁マップ）は"すれ違い候補"を並べる内部エンジン可視化のため、
-          ブラインド原則に反するのでユーザー向けナビからは外す（コードは温存）。 */}
-      {false && <EncounterApp />}
     </>
   );
 }

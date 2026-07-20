@@ -15,11 +15,11 @@ import {
 import { computeCrossings, routePotential } from '../encounter/score.js';
 import encounters from '../../outputs_oin/encounters.json';
 
-const COLORS = ['#DE6B4C', '#E4B363', '#7C9A8E', '#C97B84', '#6C8EBF', '#B07BAC', '#4C9A8E', '#D98E5B'];
+export const COLORS = ['#DE6B4C', '#E4B363', '#7C9A8E', '#C97B84', '#6C8EBF', '#B07BAC', '#4C9A8E', '#D98E5B'];
 const ONB_STEPS = [{ id: 'profile', label: 'プロフィール' }, { id: 'anchors', label: '自宅・職場' }];
 
 // 画像をアップロードしたら 320px に縮小して dataURL 化（localStorage を膨らませない）。
-function readImageDownscaled(file, max = 320) {
+export function readImageDownscaled(file, max = 320) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => {
@@ -42,7 +42,7 @@ function readImageDownscaled(file, max = 320) {
 }
 
 // アバター表示（写真 or 頭文字グラデーション）。
-function Avatar({ photo, name, color, size = 56 }) {
+export function Avatar({ photo, name, color, size = 56 }) {
   const style = { width: size, height: size, '--ring': color };
   if (photo) return <span className="avatar" style={style}><img src={photo} alt="" /></span>;
   const initial = (name || '?').trim().charAt(0) || '?';
@@ -53,7 +53,7 @@ function Avatar({ photo, name, color, size = 56 }) {
   );
 }
 
-function ProgressSteps({ current }) {
+export function ProgressSteps({ current }) {
   const idx = ONB_STEPS.findIndex((s) => s.id === current);
   return (
     <div className="onb-progress">
@@ -74,7 +74,7 @@ function daysLabel(ds) {
 }
 
 // ---- onboarding: profile --------------------------------------------------
-function ProfileForm({ initial, onDone }) {
+export function ProfileForm({ initial, onDone }) {
   const [p, setP] = useState(initial || {
     displayName: '', photo: null, intro: '', color: COLORS[0], ageBand: '25-29',
     gender: 'female', seeking: 'male', romance: 'yes', vibeTags: ['cafe', 'bookstore'],
@@ -161,7 +161,7 @@ function ProfileForm({ initial, onDone }) {
 }
 
 // ---- onboarding: anchors --------------------------------------------------
-function AnchorForm({ anchors, onSaveAnchor, onDone }) {
+export function AnchorForm({ anchors, onSaveAnchor, onDone }) {
   const [type, setType] = useState('home');
   const cur = anchors.find((a) => a.type === type);
   return (
