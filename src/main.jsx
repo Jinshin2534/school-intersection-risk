@@ -358,22 +358,21 @@ function App() {
   );
 }
 
+// このブランチ = 散歩・縁メーター（ブラインド: 相手は見せず、縁ポテンシャル/遭遇確率＋良い角マップのみ）。
 function Root() {
   const [mode, setMode] = useState('app');
   return (
     <>
       <div className="mode-tabs" role="tablist">
         <button type="button" className={mode === 'app' ? 'is-active' : ''} onClick={() => setMode('app')}>
-          アプリ
+          散歩（縁メーター）
         </button>
         <button type="button" className={mode === 'risk' ? 'is-active' : ''} onClick={() => setMode('risk')}>
-          角の分析
+          角の分析（dev）
         </button>
       </div>
       {mode === 'app' && <ProductionApp />}
       {mode === 'risk' && <App />}
-      {/* EncounterApp（縁マップ）は"すれ違い候補"を並べる内部エンジン可視化のため、
-          ブラインド原則に反するのでユーザー向けナビからは外す（コードは温存）。 */}
       {false && <EncounterApp />}
     </>
   );
