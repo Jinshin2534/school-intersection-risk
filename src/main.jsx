@@ -12,8 +12,6 @@ import {
   Search,
 } from 'lucide-react';
 import riskCsv from '../outputs_oin/risk_ranking.csv?raw';
-import EncounterApp from './encounter/EncounterApp.jsx';
-import ProductionApp from './app/ProductionApp.jsx';
 import MatchingApp from './app/MatchingApp.jsx';
 import './styles.css';
 
@@ -359,6 +357,7 @@ function App() {
   );
 }
 
+// このブランチ = マッチングアプリ（人が見える: 縁カード→リビール→つながる→チャット）。
 function Root() {
   const [mode, setMode] = useState('matching');
   return (
@@ -367,18 +366,12 @@ function Root() {
         <button type="button" className={mode === 'matching' ? 'is-active' : ''} onClick={() => setMode('matching')}>
           マッチング
         </button>
-        <button type="button" className={mode === 'app' ? 'is-active' : ''} onClick={() => setMode('app')}>
-          散歩（縁メーター）
-        </button>
         <button type="button" className={mode === 'risk' ? 'is-active' : ''} onClick={() => setMode('risk')}>
-          角の分析
+          角の分析（dev）
         </button>
       </div>
       {mode === 'matching' && <MatchingApp />}
-      {mode === 'app' && <ProductionApp />}
       {mode === 'risk' && <App />}
-      {/* EncounterApp（縁マップ・内部エンジン可視化）はコード温存・ナビ非表示 */}
-      {false && <EncounterApp />}
     </>
   );
 }
