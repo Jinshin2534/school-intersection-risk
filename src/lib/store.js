@@ -102,8 +102,27 @@ export async function setLocationConsent(state) {
   return v;
 }
 
+// ---- つながり / メッセージ（マッチングアプリ側）--------------------------
+// { [otherUserId]: { connectedAt, corner, messages: [{from:'me'|'them', text, ts}] } }
+export async function getConnections() {
+  return read(`${NS}.conn`, {});
+}
+export async function connectWith(id, meta = {}) {
+  const c = read(`${NS}.conn`, {});
+  if (!c[id]) c[id] = { connectedAt: Date.now(), messages: [], ...meta };
+  write(`${NS}.conn`, c);
+  return c;
+}
+export async function sendMessage(id, from, text) {
+  const c = read(`${NS}.conn`, {});
+  if (!c[id]) return c;
+  c[id].messages.push({ from, text, ts: Date.now() });
+  write(`${NS}.conn`, c);
+  return c;
+}
+
 export async function resetAll() {
-  [K.user, K.anchors, K.routes, `${NS}.loc`].forEach((k) => localStorage.removeItem(k));
+  [K.user, K.anchors, K.routes, `${NS}.loc`, `${NS}.conn`].forEach((k) => localStorage.removeItem(k));
 }
 
 export const DAYS = [
